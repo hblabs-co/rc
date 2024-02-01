@@ -1,0 +1,106 @@
+version: "3.9"
+
+name: rc
+
+services:
+  webclient:
+    tty: true
+    restart: always
+    container_name: "${WEBAPP_HOST}"
+    image: hblabs.co/rc/webclient:latest
+    build:
+      context: .
+      target: rcwebclient_development
+      dockerfile: Dockerfile
+      tags:
+        - hblabs.co/rc/webclient:latest
+        - hblabs.co/rc/webclient:1.0.0
+    env_file:
+      - .env
+    volumes:
+      - ./webclient:/hblabs.co/rc/webclient
+    ports:
+      - ${WEBAPP_PORT}:${WEBAPP_PORT}
+      - ${WEBAPP_PORT_DEBUG}:${WEBAPP_PORT_DEBUG}
+    networks:
+      - main_network
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl --fail http://localhost:$WEBAPP_PORT/api/healthz || exit 1",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
+
+  rcrealtime:
+    tty: true
+    restart: always
+    container_name: ${REALTIME_HOST}
+    image: hblabs.co/rc/realtime:latest
+    build:
+      context: .
+      target: rcrealtime
+      dockerfile: Dockerfile
+      tags:
+        - hblabs.co/rc/realtime:latest
+        - hblabs.co/rc/realtime:1.0.0
+    env_file:
+      - .env
+    depends_on:
+      rcredisdb:
+        condition: service_healthy
+    volumes:
+      - ./realtime:/hblabs.co/rc/realtime
+    ports:
+      - ${REALTIME_PORT}:${REALTIME_PORT}
+      - ${REALTIME_DEBUG_PORT}:${REALTIME_DEBUG_PORT}
+    networks:
+      - main_network
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl --fail http://localhost:$REALTIME_PORT/healthz || exit 1",
+        ]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  # https://github.com/RedisInsight/RedisInsight
+  rcredisdb:
+    image: "redis/redis-stack:edge"
+    container_name: "${REDIS_HOST}"
+    env_file:
+      - .env
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+    environment:
+      API_PORT: "${REDIS_GUI_PORT}"
+      REDIS_ARGS: "--appendonly yes --port ${REDIS_PORT}"
+    ports:
+      - ${REDIS_GUI_PORT}:${REDIS_GUI_PORT}
+      - ${REDIS_PORT}:${REDIS_PORT}
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -p $REDIS_PORT ping | grep PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - rcredis-volume:/data
+    networks:
+      - main_network
+
+volumes:
+  rcredis-volume:
+    name: rcredis-volume
+
+networks:
+  main_network:
+    driver: bridge
+    name: hblabs.co/rc
