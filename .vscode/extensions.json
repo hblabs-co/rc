@@ -1,0 +1,20 @@
+{
+  "recommendations": [
+    "ms-azuretools.vscode-docker",
+    "ms-vscode-remote.vscode-remote-extensionpack",
+    "gitlab.gitlab-workflow",
+    "ms-vscode.remote-explorer",
+    "redhat.vscode-xml",
+    "redhat.vscode-yaml",
+    "eamodio.gitlens",
+    "ms-vscode-remote.remote-containers",
+    "spmeesseman.vscode-taskexplorer",
+    "yy0931.save-as-root",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "adam-bender.commit-message-editor",
+    "bradlc.vscode-tailwindcss",
+    "tamasfe.even-better-toml",
+    "golang.go"
+  ]
+}

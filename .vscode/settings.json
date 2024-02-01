@@ -1,0 +1,76 @@
+{
+  "files.exclude": {
+    "**/.git": false,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/bower_components": true,
+    "**/*.code-search": true,
+    "**/.git": true,
+    "**/.next": true
+  },
+  "editor.insertSpaces": true,
+  "editor.tabSize": 4,
+  "editor.detectIndentation": false,
+  "[typescript]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "typescript.tsserver.log": "verbose",
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "[javascript]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[go]": {
+    "editor.defaultFormatter": "golang.go"
+  },
+  "[dockerfile]": {
+    "editor.defaultFormatter": "ms-azuretools.vscode-docker"
+  },
+  "[xml]": {
+    "editor.defaultFormatter": "redhat.vscode-xml"
+  },
+  "xml.format.enabled": false,
+  "xml.codeLens.enabled": true,
+  "xml.validation.enabled": true,
+  "xml.validation.schema.enabled": "always",
+  "xml.symbols.maxItemsComputed": 20000,
+  "xml.format.maxLineWidth": 100,
+  "xml.format.emptyElements": "collapse",
+  "xml.preferences.quoteStyle": "double",
+  "xml.format.enforceQuoteStyle": "preferred",
+  "xml.format.splitAttributes": true,
+  "xml.format.joinCDATALines": true,
+  "xml.format.joinCommentLines": false,
+  "xml.format.splitAttributesIndentSize": 1,
+  "hediet.vscode-drawio.theme": "Kennedy",
+  "gitlens.outputLevel": "debug",
+  "gitlens.graph.showDetailsView": "open",
+  "gitlab.showPipelineUpdateNotifications": true,
+  "gitlens.views.formats.commits.description": "${author} [${email}] -  ${agoOrDate}",
+  "gitlens.defaultGravatarsStyle": "retro",
+  "gitlens.blame.avatars": true,
+  "gitlens.graph.avatars": true,
+  "gitlens.views.tags.avatars": true,
+  "gitlens.views.commits.avatars": true,
+  "gitlens.views.fileHistory.avatars": true,
+  "gitlens.views.contributors.avatars": true,
+  "gitlens.views.commitDetails.avatars": true,
+  "gitlens.hovers.detailsMarkdownFormat": "${avatar} &nbsp;__${author}__, ${ago}${' via 'pullRequest} &nbsp; _(${date})_ \n\n${message}\n\n---\n\nAuthors email: ${email}${\n\n---\n\nfootnotes}\n\n${commands}",
+  "java.debug.settings.onBuildFailureProceed": true,
+  "yaml.schemas": {
+    "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json": [
+      "file:///${workspaceFolder}/docker-bake.yaml",
+      "file:///${workspaceFolder}/docker-compose.test.yaml",
+      "file:///${workspaceFolder}/docker-bake.yaml"
+    ]
+  }
+}

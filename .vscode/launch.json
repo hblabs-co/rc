@@ -1,0 +1,21 @@
+{
+  "configurations": [
+    {
+      "name": "Golang Realtime",
+      "type": "go",
+      "debugAdapter": "dlv-dap",
+      "request": "attach",
+      "mode": "remote",
+      "port": 3041,
+      "host": "127.0.0.1",
+      "showLog": true,
+      "apiVersion": 2,
+      "substitutePath": [
+        {
+          "from": "${workspaceFolder}/realtime",
+          "to": "/hblabs.co/rc/realtime"
+        }
+      ]
+    }
+  ]
+}
