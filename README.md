@@ -1,6 +1,4 @@
-# Realtime Chat
-
-## Getting started
+# Realtime Chat [Showcase]
 
 This should be a demo for presenting our work. The application is composed of a WebSocket server written in Golang and a ReactJS frontend with NextJS written in TypeScript, using Tailwind CSS. The application was developed as Docker containers and is ready to be deployed into a Kubernetes cluster.
 
@@ -12,7 +10,7 @@ The system should save the data in a Redis database; however, since this is just
 </div>
 <br>
 
-## Technology Stack
+# Technology Stack
 
 - Golang for the backend and WebSocket server
 - NextJS for the frontend. The frontend is a ReactJS application written in TypeScript
