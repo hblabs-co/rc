@@ -11,3 +11,11 @@ The system should save the data in a Redis database; however, since this is just
 <img src="realtime-chat.png" align="center" width="100%" alt="Realtime Chat">
 </div>
 <br>
+
+## Technology Stack
+
+- Golang for the backend and WebSocket server
+- NextJS for the frontend. The frontend is a ReactJS application written in TypeScript
+- Tailwind for CSS and Shadcn as the UI library.
+- Docker for creating containers
+- k3s for deploying the current live demo
