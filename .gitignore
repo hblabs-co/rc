@@ -1,0 +1,8 @@
+node_modules
+webclient/.next
+*.d.ts
+.env
+
+
+realtime/.DS_Store
+.DS_Store
