@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --port=$WEBAPP_PORT",
     "build": "next build",
-    "start": "next start --port=$WEBAPP_PORT",
+    "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {

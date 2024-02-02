@@ -6,5 +6,6 @@ export function GET() {
   return Response.json({
     realtimePort: process.env.REALTIME_PORT,
     realtimeHost: process.env.REALTIME_HOST,
+    realtimeProtocol: process.env.NODE_ENV === "production" ? "wss" : "ws",
   });
 }

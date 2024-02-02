@@ -1,0 +1,56 @@
+## kubectl apply -f deployment/certificate.yaml
+## kubectl delete -f deployment/certificate.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hblabsco-core
+---
+# SSL certificate for rc.hblabs.co
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: rc.hblabs.co
+  namespace: hblabsco-core
+spec:
+  # name wich will be used to refer to this certificate from ingress
+  secretName: rc.hblabs.co
+  privateKey:
+    rotationPolicy: Always
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  renewBefore: 240h
+  commonName: "rc.hblabs.co"
+  # literalSubject: "C=CO,O=HB Labs SAS,CN=HB Labs SAS"
+  dnsNames:
+    - "rc.hblabs.co"
+  subject:
+    organizations:
+      - HB Labs SAS
+    countries:
+      - CO
+---
+# SSL certificate for rc.hblabs.co
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: apirc.hblabs.co
+  namespace: hblabsco-core
+spec:
+  # name wich will be used to refer to this certificate from ingress
+  secretName: apirc.hblabs.co
+  privateKey:
+    rotationPolicy: Always
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  renewBefore: 240h
+  commonName: "apirc.hblabs.co"
+  # literalSubject: "C=CO,O=HB Labs SAS,CN=HB Labs SAS"
+  dnsNames:
+    - "apirc.hblabs.co"
+  subject:
+    organizations:
+      - HB Labs SAS
+    countries:
+      - CO

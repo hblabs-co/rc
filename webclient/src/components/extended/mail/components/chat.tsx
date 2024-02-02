@@ -9,6 +9,7 @@ import { MouseEvent, useCallback, useEffect, useRef, useState } from "react";
 type ReailtimeParams = {
   realtimePort: string;
   realtimeHost: string;
+  realtimeProtocol: string;
 };
 
 type WebhookMessage = {
@@ -96,9 +97,11 @@ export const Chat = () => {
 
   useEffect(() => {
     fetchRealtimeParams()
-      .then(({ realtimeHost: host, realtimePort: port }) => {
-        // const webSocket = new WebSocket(`ws://${host}:${port}/ws`);
-        const webSocket = new WebSocket(`ws://localhost:${port}/ws`);
+      .then(({ realtimeHost: host, realtimePort: port, realtimeProtocol }) => {
+        const webSocket = new WebSocket(
+          `${realtimeProtocol}://${host}:${port}/ws`
+        );
+        // const webSocket = new WebSocket(`ws://localhost:${port}/ws`);
         webSocket.onmessage = (evt) => {
           try {
             const { message, session, colorIndex } = JSON.parse(evt.data);

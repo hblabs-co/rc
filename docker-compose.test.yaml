@@ -1,0 +1,31 @@
+version: "3.9"
+
+name: rc
+
+## docker login registry.gitlab.com/hblabs.co/rc -u SOME_USER -p SOME_PASSWORD
+## docker compose -f docker-compose.test.yaml up
+
+services:
+  webclient:
+    tty: true
+    restart: always
+    container_name: rcwebclient_test
+    pull_policy: "always"
+    image: registry.gitlab.com/hblabs.co/rc/webclient:latest
+    environment:
+      - REALTIME_HOST=apirc.hblabs.co
+      - REALTIME_PORT=443
+    ports:
+      - 3020:3000
+
+  rcrealtime:
+    tty: true
+    restart: always
+    container_name: rcrealtime_test
+    pull_policy: "always"
+    entrypoint: ["/hblabs.co/rc/realtime/main"]
+    image: registry.gitlab.com/hblabs.co/rc/realtime:latest
+    environment:
+      - REALTIME_PORT=3021
+    ports:
+      - ${REALTIME_PORT}:3020

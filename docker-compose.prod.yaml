@@ -1,0 +1,48 @@
+version: "3.9"
+
+name: rc
+
+## docker login registry.gitlab.com/hblabs.co/rc -u SOME_USER -p SOME_PASSWORD
+## docker buildx bake --push -f docker-compose.prod.yaml --no-cache
+
+services:
+  webclient:
+    tty: true
+    restart: always
+    container_name: rcwebclient
+    image: registry.gitlab.com/hblabs.co/rc/webclient:latest
+    build:
+      context: .
+      target: rcwebclient_production
+      dockerfile: Dockerfile
+      args:
+        - REALTIME_HOST=apirc.hblabs.co
+        - REALTIME_PORT=443
+    x-bake:
+      tags:
+        - registry.gitlab.com/hblabs.co/rc/webclient:latest
+        - registry.gitlab.com/hblabs.co/rc/webclient:1.0.0
+      platforms:
+        - linux/amd64
+        - linux/arm64
+      pull: true
+
+  rcrealtime:
+    tty: true
+    restart: always
+    container_name: rcrealtime
+    image: registry.gitlab.com/hblabs.co/rc/realtime:latest
+    build:
+      context: .
+      target: rcrealtime_production
+      dockerfile: Dockerfile
+      args:
+        - REALTIME_PORT=3030
+      x-bake:
+        tags:
+          - registry.gitlab.com/hblabs.co/rc/realtime:latest
+          - registry.gitlab.com/hblabs.co/rc/realtime:1.0.0
+        platforms:
+          - linux/amd64
+          - linux/arm64
+        pull: true
