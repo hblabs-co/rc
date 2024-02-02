@@ -115,7 +115,7 @@ export const Chat = () => {
         setSocket(webSocket);
       })
       .catch(console.error);
-  }, []);
+  }, [fetchRealtimeParams]);
 
   const sendMessage = () => {
     const value = textAreaRef.current?.value;
@@ -125,8 +125,6 @@ export const Chat = () => {
     );
     textAreaRef.current.value = "";
   };
-
-  console.log(messages);
 
   return (
     <div className="grid h-full w-full bg-background">
