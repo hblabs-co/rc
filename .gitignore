@@ -4,6 +4,6 @@ webclient/.next
 .env
 
 
-realtime/.DS_Store
-.DS_Store
+# .DS_Store
+# **/.DS_Store
 realtime/tmp
